@@ -27,11 +27,18 @@ def get(key):
     return load().get(key)
 
 
+def dump():
+    for key, value in load().items():
+        print(f"{key}={value}")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "put":
         put(sys.argv[2], sys.argv[3])
     elif cmd == "get":
         print(get(sys.argv[2]))
+    elif cmd == "dump":
+        dump()
     else:
         raise SystemExit(f"unknown command {cmd}")
